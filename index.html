@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Daily Integral Scraper</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <section class="card">
+            <input id="date" class="date_input" type="date" />
+            <select id="dropdown" class="dropdown_input">
+                <option value="" disabled>Select...</option>
+                <option value="EASY" selected>Easy</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="HARD">Hard</option>
+            </select>
+        </section>
+
+        <section class="card math_card">
+            <div id="latex_output" class="latex_output">Rendered LaTeX will appear here.</div>
+        </section>
+
+        <section class="card hints_soln">
+            <input id="soln_input" type="text" class="new_input" placeholder="Your Solution">
+            <p class="output" id="result"></p>
+            <div class="card_controls">
+                <button id="hint1" class="btn ghost">Hint 1</button>
+                <button id="hint2" class="btn ghost">Hint 2</button>
+                <button id="soln" class="btn ghost">Solution</button>
+            </div>
+            <p class="output" id="tip"></p>
+
+
+        </section>
+    </main>
+</body>
+</html>

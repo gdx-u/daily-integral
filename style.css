@@ -1,0 +1,89 @@
+:root {
+    --bg: #f7f9fb;
+    --card: #ffffff;
+    --muted: #475569;
+    --text: #0f172a;
+}
+
+* { box-sizing: border-box; }
+
+html, body { 
+    height: 100%; 
+    margin: 0; 
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial; 
+    background: var(--bg); color: var(--text); 
+}
+
+.container { 
+    max-width: 720px; margin: 5vh auto; padding: 0 16px;
+}
+
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(20,30,50,0.08);
+    min-width: 320px;
+    margin-bottom: 18px;
+}
+
+label { 
+    display: block; margin-bottom: 8px; font-weight: 600; 
+}
+
+.date_input { 
+    padding: 8px 10px; border-radius: 8px; border: 1px solid #e2e8f0; width: 100%; 
+}
+
+.output { 
+    margin-top: 12px; font-size: 14px; 
+}
+
+.note { 
+    margin-top: 12px; font-size: 13px; color: var(--muted); 
+}
+
+.latex_input { 
+    width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace; 
+}
+
+.latex_controls { 
+    margin-top: 8px; display: flex; gap: 8px; 
+}
+
+.btn { 
+    padding: 8px 12px; border-radius: 8px; border: none; background: #0f172a; color: #fff; cursor: pointer; 
+}
+
+.btn.ghost { 
+    background: transparent; border: 1px solid #e2e8f0; color: var(--text); 
+}
+
+.latex_output { 
+    margin-top: 12px; min-height: 48px; padding: 12px; border-radius: 8px; border: 1px dashed #e2e8f0; background: #fcfeff; 
+}
+
+.dropdown_input {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #0f172a;
+    font-size: 14px;
+    appearance: none;        /* removes default arrow in most browsers */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%23474769" height="16" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+}
+
+
+
+.new_input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 8px; text-align: center; }
+.card_controls { margin-top: 8px; display: flex; gap: 8px; align-content: center; justify-content: center; align-items: center}
+.btn { padding: 8px 12px; border-radius: 8px; border: none; background: #0f172a; color: #fff; cursor: pointer; }
+.btn.ghost { background: transparent; border: 1px solid #e2e8f0; color: var(--text); }

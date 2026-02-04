@@ -1,0 +1,104 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Solution</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <style>
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial;
+            line-height: 1.6;
+            padding: 20px;
+            background: #f7f9fb;
+            color: #0f172a;
+        }
+        .step {
+            background: #fff;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(20,30,50,0.08);
+        }
+        .step strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .step p {
+            margin: 0.3em 0;
+        }
+        .katex-display {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="steps-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script>
+        let markdown; // truncated for brevity
+
+        const params = new URLSearchParams(window.location.search);
+
+
+        const url = `https://btulehndzikuesmrzmhd.supabase.co/rest/v1/daily_integrals?select=day,difficulty,puzzle_data&difficulty=eq.${params.get('diff')}&day=eq.${params.get('day')}`;
+        console.log(url);
+        const headers = {
+            "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0dWxlaG5kemlrdWVzbXJ6bWhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc5OTEyNjcsImV4cCI6MjA3MzU2NzI2N30.jMxq5_046HHhE_p6BYCHeh_Oj0tUl5TSHQtI2tXGgBE",
+            "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0dWxlaG5kemlrdWVzbXJ6bWhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc5OTEyNjcsImV4cCI6MjA3MzU2NzI2N30.jMxq5_046HHhE_p6BYCHeh_Oj0tUl5TSHQtI2tXGgBE",
+            "Accept": "application/json"
+        };
+
+        function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+        fetch(url, { headers })
+            .then(response => {
+                if (!response.ok) throw new Error("Network response was not ok");
+                return response.json();
+            })
+            .then(data => {
+                if (data.length > 0) {
+                    markdown = data[0].puzzle_data.solutionMarkdown;
+                    main();
+                }
+            })
+            .catch(error => console.error("Fetch error:", error));
+
+        function main() {
+            
+            // Split into steps by **Step
+            const steps = markdown.split(/\*\*Step\s\d+:\*\*/).filter(s => s.trim().length>0);
+
+            const container = document.getElementById('steps-container');
+
+            steps.forEach((stepText, i) => {
+                const stepDiv = document.createElement('div');
+                stepDiv.className = 'step';
+                const stepNumber = i + 1;
+
+                // Render Markdown for the step text
+                stepDiv.innerHTML = `<strong>Step ${stepNumber}: ${stepText.split("\n")[0]}</strong>${marked.parse(stepText.split("\n").slice(1).join("\n"))}`;
+                container.appendChild(stepDiv);
+
+                // Render all math inside the step
+                stepDiv.querySelectorAll('p').forEach(p => {
+                    const text = p.textContent;
+                    if (text.includes('$')) {
+                        // Render LaTeX in display mode if $$, else inline
+                        try {
+                            p.innerHTML = text.replace(/\$\$(.+?)\$\$/g, (_, expr) => {
+                                return katex.renderToString(expr, { displayMode: true, throwOnError: false });
+                            }).replace(/\$(.+?)\$/g, (_, expr) => {
+                                return katex.renderToString(expr, { displayMode: false, throwOnError: false });
+                            });
+                        } catch (e) {
+                            console.error('KaTeX error:', e);
+                        }
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
